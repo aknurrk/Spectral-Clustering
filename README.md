@@ -1,9 +1,13 @@
-# Finding clusters in concentric circles
+# Clustering points on two rings
 
-Imagine two rings of points with the same center. If you assign each point to its nearest cluster center, you can easily cut both rings in half. How can you keep each ring together?
+The two rings have almost the same center. K-means splits the points by which center is closer, so each group can include points from both rings.
 
-I started with ten points on each ring and built a graph that connects nearby points. Spectral clustering uses those connections to find groups. The [notebook](Spectral%20Clustering.ipynb) walks through three versions of the graph Laplacian, then applies the same idea to image segmentation.
+![K-means groups compared with the original two rings](figure.svg)
 
-## Try it
+The left plot shows one run of k-means on the notebook’s 20 points. The right plot shows the original groups.
 
-Open the notebook in Jupyter with NumPy, Matplotlib, seaborn, scikit-learn and scikit-image. Start with the circles and compare the labels with k-means. The final section needs `20170423_140149_eighth_resolution.png` in the working directory. You can run the circles example without it.
+Spectral clustering starts by connecting nearby points. I compared three ways to turn those connections into clusters, then used the same idea to split an image into regions.
+
+[Open the notebook](Spectral%20Clustering.ipynb)
+
+The notebook uses NumPy, Matplotlib, seaborn, scikit-learn and scikit-image. Only the last section needs the image file `20170423_140149_eighth_resolution.png`.
